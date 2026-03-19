@@ -1,0 +1,48 @@
+{
+  "rule": "2_2s",
+  "severity": "alert",
+  "category": "systematic",
+  "shortDescription": "系统误差：连续2值同侧超过±2SD",
+  "detailedDescription": "连续两个控制值都在均值同一侧且都超过±2SD，这强烈提示存在系统误差（偏移）。不应该简单地归因于偶然误差。",
+  "possibleCauses": [
+    "试剂变质（逐渐失效）",
+    "校准品 wrongly reconstituted",
+    "仪器光路偏移（逐渐）",
+    "温度控制系统故障（缓慢偏移）",
+    "样品基质效应累积",
+    "分析仪预热不足"
+  ],
+  "suggestions": [
+    {
+      "id": "2_2s_sugg_1",
+      "text": "停止运行，重新分析新鲜控制品",
+      "priority": 5,
+      "category": "operator"
+    },
+    {
+      "id": "2_2s_sugg_2",
+      "text": "检查试剂是否过期或储存不当",
+      "priority": 4,
+      "category": "reagent"
+    },
+    {
+      "id": "2_2s_sugg_3",
+      "text": "执行仪器校准验证",
+      "priority": 4,
+      "category": "equipment"
+    },
+    {
+      "id": "2_2s_sugg_4",
+      "text": "检查实验室环境温度是否稳定",
+      "priority": 3,
+      "category": "environmental"
+    },
+    {
+      "id": "2_2s_sugg_5",
+      "text": "检查样品制备是否一致",
+      "priority": 3,
+      "category": "operator"
+    }
+  ],
+  "confidence": 85
+}

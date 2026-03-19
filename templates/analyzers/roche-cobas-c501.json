@@ -1,0 +1,243 @@
+{
+  "analyzerInfo": {
+    "name": "Roche cobas c 501",
+    "manufacturer": "Roche Diagnostics",
+    "model": "cobas c 501",
+    "type": "全自动生化分析仪",
+    "maxThroughput": "1800 tests/hour",
+    "sampleCapacity": "150",
+    "reagentCapacity": "90",
+    "commonTests": ["ALT", "AST", "ALP", "GGT", "TBIL", "DBIL", "TP", "ALB", "GLU", "CREA", "UREA", "UA", "CHO", "TG", "HDL", "LDL", "HBA1C", "CK", "CK-MB", "LDH", "α-HBDH"]
+  },
+  "defaultTests": [
+    {
+      "code": "ALT",
+      "name": "丙氨酸氨基转移酶",
+      "unit": "U/L",
+      "method": "IFCC",
+      "measurementWave": "340",
+      "forwardRate": true
+    },
+    {
+      "code": "AST",
+      "name": "天门冬氨酸氨基转移酶",
+      "unit": "U/L",
+      "method": "IFCC",
+      "measurementWave": "340",
+      "forwardRate": true
+    },
+    {
+      "code": "ALP",
+      "name": "碱性磷酸酶",
+      "unit": "U/L",
+      "method": "IFCC",
+      "measurementWave": "405",
+      "forwardRate": true
+    },
+    {
+      "code": "GGT",
+      "name": "γ-谷氨酰基转移酶",
+      "unit": "U/L",
+      "method": "IFCC",
+      "measurementWave": "405",
+      "forwardRate": true
+    },
+    {
+      "code": "TBIL",
+      "name": "总胆红素",
+      "unit": "μmol/L",
+      "method": "DAILAN",
+      "measurementWave": "523",
+      "forwardRate": false
+    },
+    {
+      "code": "DBIL",
+      "name": "直接胆红素",
+      "unit": "μmol/L",
+      "method": "DAILAN",
+      "measurementWave": "523",
+      "forwardRate": false
+    },
+    {
+      "code": "TP",
+      "name": "总蛋白",
+      "unit": "g/L",
+      "method": "Biuret",
+      "measurementWave": "546",
+      "forwardRate": false
+    },
+    {
+      "code": "ALB",
+      "name": "白蛋白",
+      "unit": "g/L",
+      "method": "Bromocresol Purple",
+      "measurementWave": "628",
+      "forwardRate": false
+    },
+    {
+      "code": "GLU",
+      "name": "葡萄糖",
+      "unit": "mmol/L",
+      "method": "GOD-POD",
+      "measurementWave": "505",
+      "forwardRate": false
+    },
+    {
+      "code": "CREA",
+      "name": "肌酐",
+      "unit": "μmol/L",
+      "method": " enzymatic (PIC)",
+      "measurementWave": "600",
+      "forwardRate": false
+    },
+    {
+      "code": "UREA",
+      "name": "尿素",
+      "unit": "mmol/L",
+      "method": "UV",
+      "measurementWave": "340",
+      "forwardRate": true
+    },
+    {
+      "code": "UA",
+      "name": "尿酸",
+      "unit": "μmol/L",
+      "method": "UV",
+      "measurementWave": "340",
+      "forwardRate": true
+    },
+    {
+      "code": "CHO",
+      "name": "胆固醇",
+      "unit": "mmol/L",
+      "method": "CHOD-PER",
+      "measurementWave": "500",
+      "forwardRate": false
+    },
+    {
+      "code": "TG",
+      "name": "甘油三酯",
+      "unit": "mmol/L",
+      "method": "GPO-PER",
+      "measurementWave": "500",
+      "forwardRate": false
+    },
+    {
+      "code": "HDL",
+      "name": "高密度脂蛋白胆固醇",
+      "unit": "mmol/L",
+      "method": "Homogeneous",
+      "measurementWave": "500",
+      "forwardRate": false
+    },
+    {
+      "code": "LDL",
+      "name": "低密度脂蛋白胆固醇",
+      "unit": "mmol/L",
+      "method": "Homogeneous",
+      "measurementWave": "500",
+      "forwardRate": false
+    },
+    {
+      "code": "HBA1C",
+      "name": "糖化血红蛋白",
+      "unit": "%",
+      "method": "HPLC",
+      "measurementWave": "415",
+      "forwardRate": false
+    },
+    {
+      "code": "CK",
+      "name": "肌酸激酶",
+      "unit": "U/L",
+      "method": "Kinetic",
+      "measurementWave": "340",
+      "forwardRate": true
+    },
+    {
+      "code": "CK-MB",
+      "name": "肌酸激酶同工酶",
+      "unit": "U/L",
+      "method": "Inhibition",
+      "measurementWave": "340",
+      "forwardRate": true
+    },
+    {
+      "code": "LDH",
+      "name": "乳酸脱氢酶",
+      "unit": "U/L",
+      "method": "IFCC",
+      "measurementWave": "340",
+      "forwardRate": true
+    },
+    {
+      "code": "α-HBDH",
+      "name": "α-羟基丁酸脱氢酶",
+      "unit": "U/L",
+      "method": "IFCC",
+      "measurementWave": "340",
+      "forwardRate": true
+    }
+  ],
+  "typicalControlLimits": {
+    "normalLevel": {
+      "target": 1.0,
+      "SD": 0.015,
+      "CV": 1.5,
+      "minimumRange": 0.97,
+      "maximumRange": 1.03
+    },
+    "abnormalLevel": {
+      "target": 2.0,
+      "SD": 0.03,
+      "CV": 1.5,
+      "minimumRange": 1.94,
+      "maximumRange": 2.06
+    }
+  },
+  "recommended质控品": {
+    "level1": {
+      "name": "mods Level 1",
+      "productCode": " mods 1",
+      "concetration": "Normal",
+      "meanValue": 1.0,
+      "SD": 0.015
+    },
+    "level2": {
+      "name": "mods Level 2",
+      "productCode": " mods 2",
+      "concetration": "Abnormal",
+      "meanValue": 2.0,
+      "SD": 0.03
+    }
+  },
+  "runParameters": {
+    "minRunSize": 10,
+    "maxRunSize": 300,
+    "defaultRunSize": 20,
+    "coolingTime": 300,
+    "warmupTime": 600
+  },
+  "西格玛指标": {
+    "targetSigma": 6.0,
+    "minimumAcceptableSigma": 4.0,
+    "qualityGoal": {
+      "ALT": {"mean": 35, "SD": 0.8},
+      "AST": {"mean": 35, "SD": 0.8},
+      "ALP": {"mean": 90, "SD": 2.5},
+      "GGT": {"mean": 35, "SD": 1.2},
+      "TBIL": {"mean": 12, "SD": 0.4},
+      "DBIL": {"mean": 4, "SD": 0.2},
+      "TP": {"mean": 72, "SD": 1.2},
+      "ALB": {"mean": 48, "SD": 0.8},
+      "GLU": {"mean": 5.0, "SD": 0.08},
+      "CREA": {"mean": 85, "SD": 1.8},
+      "UREA": {"mean": 5.5, "SD": 0.2},
+      "UA": {"mean": 300, "SD": 8},
+      "CHO": {"mean": 5.2, "SD": 0.08},
+      "TG": {"mean": 1.4, "SD": 0.04},
+      "HDL": {"mean": 1.4, "SD": 0.04},
+      "LDL": {"mean": 3.1, "SD": 0.08}
+    }
+  }
+}

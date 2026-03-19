@@ -1,0 +1,53 @@
+{
+  "root": true,
+  "env": {
+    "node": true,
+    "es2021": true,
+    "jest": true
+  },
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": {
+    "ecmaVersion": 2021,
+    "sourceType": "module"
+  },
+  "plugins": [
+    "@typescript-eslint"
+  ],
+  "extends": [
+    "eslint:recommended",
+    "plugin:@typescript-eslint/recommended"
+  ],
+  "rules": {
+    "@typescript-eslint/explicit-function-return-type": "off",
+    "@typescript-eslint/no-explicit-any": "off",
+    "@typescript-eslint/no-unused-vars": ["warn", { "argsIgnorePattern": "^_" }],
+    "@typescript-eslint/noNonNullAssertion": "off",
+    "@typescript-eslint/strict-boolean-expressions": "off",
+    "@typescript-eslint/no-var-requires": "off",
+    "no-console": "warn",
+    "no-debugger": "error",
+    "no-empty": ["error", { "allowEmptyCatch": true }],
+    "eqeqeq": "off",
+    "curly": "off",
+    "prefer-const": "warn",
+    "no-var": "warn",
+    "no-extra-semi": "warn",
+    "no-unreachable": "warn",
+    "no-implicit-coercion": "warn",
+    "no-useless-concat": "warn",
+    "no-redeclare": "error",
+    "no-shadow": "off",
+    "@typescript-eslint/no-shadow": "off"
+  },
+  "ignorePatterns": [
+    "node_modules/",
+    "dist/",
+    "build/",
+    "coverage/",
+    ".cache/",
+    ".pytest_cache/",
+    ".mypy_cache/",
+    ".ruff_cache/",
+    "*.d.ts"
+  ]
+}

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratory QC Simulator - 检验质控模拟器</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="main-header">
+    <h1>🔬 检验质控模拟器</h1>
+    <p>Laboratory QC Simulator - Westgard 多规则检测与质控数据分析</p>
+  </header>
+
+  <div class="container">
+    <!-- 左侧控制面板 -->
+    <aside class="sidebar">
+      <div class="panel">
+        <h2>📊 质控参数配置</h2>
+
+        <div class="form-group">
+          <label for="analyzer">分析仪型号：</label>
+          <select id="analyzer">
+            <option value="Beckman AU5800">Beckman AU5800</option>
+            <option value="Roche Cobas c501">Roche Cobas c501</option>
+            <option value="Siemens ADVIA 2400">Siemens ADVIA 2400</option>
+            <option value="其他分析仪">其他分析仪</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="test">检测项目：</label>
+          <select id="test">
+            <option value="ALT">ALT (丙氨酸氨基转移酶)</option>
+            <option value="AST">AST (天门冬氨酸氨基转移酶)</option>
+            <option value="ALP">ALP (碱性磷酸酶)</option>
+            <option value="GGT">GGT (γ-谷氨酰转肽酶)</option>
+            <option value="TBIL">TBIL (总胆红素)</option>
+            <option value="DBIL">DBIL (直接胆红素)</option>
+            <option value="TP">TP (总蛋白)</option>
+            <option value="ALB">ALB (白蛋白)</option>
+            <option value="GLU">GLU (葡萄糖)</option>
+            <option value="CREA">CREA (肌酐)</option>
+            <option value="UREA">UREA (尿素)</option>
+            <option value="UA">UA (尿酸)</option>
+            <option value="CHO">CHO (总胆固醇)</option>
+            <option value="TG">TG (甘油三酯)</option>
+            <option value="HDL">HDL (高密度脂蛋白)</option>
+            <option value="LDL">LDL (低密度脂蛋白)</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="targetValue">靶值 (Target)：</label>
+            <input type="number" id="targetValue" value="100" step="0.1">
+          </div>
+          <div class="form-group">
+            <label for="sd">标准差 (SD)：</label>
+            <input type="number" id="sd" value="5" step="0.1">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="runSize">数据点数量：</label>
+            <input type="number" id="runSize" value="20" min="5" max="1000">
+          </div>
+          <div class="form-group">
+            <label for="distribution">分布类型：</label>
+            <select id="distribution">
+              <option value="normal">正态分布 (Normal)</option>
+              <option value="uniform">均匀分布 (Uniform)</option>
+              <option value="triangular">三角分布 (Triangular)</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="generateBtn" class="btn-primary">🔄 生成质控数据</button>
+      </div>
+
+      <div class="panel">
+        <h2>📈 变异模式配置（可选）</h2>
+
+        <div class="form-group">
+          <label>添加变异：</label>
+          <select id="variationSelect">
+            <option value="">无变异</option>
+            <option value="random">随机变异</option>
+            <option value="trend">趋势变异</option>
+            <option value="cycle">周期变异</option>
+            <option value="shift">阶跃偏移</option>
+            <option value="drift">缓慢漂移</option>
+          </select>
+        </div>
+
+        <div id="variationParams" class="hidden">
+          <div class="form-group">
+            <label for="variationAmplitude">幅度 (SD)：</label>
+            <input type="number" id="variationAmplitude" value="1" step="0.1">
+          </div>
+          <div class="form-group">
+            <label for="variationStartPoint">起点：</label>
+            <input type="number" id="variationStartPoint" value="5">
+          </div>
+        </div>
+
+        <button id="applyVariationBtn" class="btn-secondary">应用变异</button>
+      </div>
+
+      <div class="panel">
+        <h2>⚙️ 快捷操作</h2>
+        <div class="button-group">
+          <button id="analyzeTemplateBtn" class="btn-outline">📝 分析模板</button>
+          <button id="detectRulesBtn" class="btn-outline">🔍 检测规则</button>
+          <button id="showConfigBtn" class="btn-outline">⚙️ 配置管理</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 主内容区域 -->
+    <main class="main-content">
+
+      <!-- 结果面板 -->
+      <section class="result-panel">
+        <h2>📈 质控数据结果</h2>
+
+        <div class="statistics-box">
+          <div class="stat-item">
+            <span class="stat-label">运行序号</span>
+            <span class="stat-value" id="runNumber">-</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">均值 (Mean)</span>
+            <span class="stat-value" id="meanValue">-</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">标准差 (SD)</span>
+            <span class="stat-value" id="sdValue">-</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">变异系数 (CV)</span>
+            <span class="stat-value" id="cvValue">-</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">最小值</span>
+            <span class="stat-value" id="minValue">-</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">最大值</span>
+            <span class="stat-value" id="maxValue">-</span>
+          </div>
+        </div>
+
+        <div class="data-table-container">
+          <h3>📊 质控数据明细</h3>
+          <div class="table-controls">
+            <button id="exportCsvBtn" class="btn-small">📥 导出 CSV</button>
+            <button id="exportExcelBtn" class="btn-small">📥 导出 Excel</button>
+          </div>
+          <div class="table-wrapper">
+            <table id="dataTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>运行序号</th>
+                  <th>控制值</th>
+                  <th>状态</th>
+                </tr>
+              </thead>
+              <tbody id="dataBody">
+                <tr>
+                  <td colspan="4">点击"生成质控数据"按钮开始</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Westgard 规则检测 -->
+      <section class="result-panel">
+        <h2>⚠️ Westgard 规则检测</h2>
+        <p class="panel-description">自动检测 6 个经典 Westgard 规则：1_2s, 1_3s, 2_2s, R_4s, 4_1s, 10_x</p>
+
+        <div class="rules-summary">
+          <div class="rule-status" id="finalStatus">
+            <span class="status-label">整体状态：</span>
+            <span class="status-value status-neutral" id="statusValue">未检测</span>
+          </div>
+          <div class="rule-status">
+            <span class="status-label">违规总数：</span>
+            <span class="status-value" id="violationCount">0</span>
+          </div>
+        </div>
+
+        <div class="rules-list" id="rulesList">
+          <!-- 规则结果将通过 JavaScript 动态生成 -->
+          <p class="rules-placeholder">点击"检测规则"按钮查看 Westgard 规则检测结果</p>
+        </div>
+
+        <!-- 控制限图表 -->
+        <div class="control-limits-chart">
+          <h3>📏 控制限</h3>
+          <div class="limits-display">
+            <div class="limit-item">
+              <span class="limit-label">均值 (Mean)</span>
+              <span class="limit-value" id="chartMean">-</span>
+            </div>
+            <div class="limit-item">
+              <span class="limit-label">±1SD</span>
+              <span class="limit-value" id="chart1SD">-</span>
+            </div>
+            <div class="limit-item">
+              <span class="limit-label">±2SD</span>
+              <span class="limit-value" id="chart2SD">-</span>
+            </div>
+            <div class="limit-item">
+              <span class="limit-label">±3SD</span>
+              <span class="limit-value" id="chart3SD">-</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 质控图可视化区域 -->
+      <section class="result-panel">
+        <h2>📊 Levey-Jennings 质控图</h2>
+        <p class="panel-description">可视化展示质控数据分布和 Westgard 规则 violations</p>
+
+        <div id="chartContainer" class="chart-container">
+          <div class="chart-placeholder">
+            <p>点击"生成质控数据"和"检测规则"后，图表将在此处显示</p>
+          </div>
+        </div>
+
+        <div class="chart-info">
+          <h3>图例说明</h3>
+          <ul class="chart-legend">
+            <li><span class="legend-item" style="background-color: rgb(54, 162, 235)"></span>正常质控值</li>
+            <li><span class="legend-item" style="background-color: rgb(255, 159, 64)"></span>±2SD 警戒线</li>
+            <li><span class="legend-item" style="background-color: rgb(255, 99, 132)"></span>±3SD 失控线 / 违反规则</li>
+            <li><span class="legend-item" style="background-color: rgb(0, 0, 0); border: 2px dashed rgb(0, 0, 0)"></span>均值线</li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- 配置管理模态框 -->
+  <div id="configModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>⚙️ 应用配置</h2>
+        <button type="button" class="modal-close" id="closeConfigModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- 用户配置 -->
+        <div class="config-section">
+          <h3>👤 用户设置</h3>
+          <div class="form-group">
+            <label for="configUsername">用户名：</label>
+            <input type="text" id="configUsername" placeholder="输入用户名">
+          </div>
+          <div class="form-group">
+            <label for="configLanguage">显示语言：</label>
+            <select id="configLanguage">
+              <option value="zh-CN">简体中文</option>
+              <option value="en-US">English</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="configDateFormat">日期格式：</label>
+            <select id="configDateFormat">
+              <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+              <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+              <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 设备配置 -->
+        <div class="config-section">
+          <h3>📊 设备设置</h3>
+          <div class="form-group">
+            <label for="configDefaultAnalyzer">默认分析仪：</label>
+            <select id="configDefaultAnalyzer">
+              <option value="Beckman AU5800">Beckman AU5800</option>
+              <option value="Roche Cobas c501">Roche Cobas c501</option>
+              <option value="Siemens ADVIA 2400">Siemens ADVIA 2400</option>
+              <option value="其他分析仪">其他分析仪</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="configDefaultTest">默认检测项目：</label>
+            <select id="configDefaultTest">
+              <option value="ALT">ALT</option>
+              <option value="AST">AST</option>
+              <option value="ALP">ALP</option>
+              <option value="GGT">GGT</option>
+              <option value="TBIL">TBIL</option>
+              <option value="DBIL">DBIL</option>
+              <option value="TP">TP</option>
+              <option value="ALB">ALB</option>
+              <option value="GLU">GLU</option>
+              <option value="CREA">CREA</option>
+              <option value="UREA">UREA</option>
+              <option value="UA">UA</option>
+              <option value="CHO">CHO</option>
+              <option value="TG">TG</option>
+              <option value="HDL">HDL</option>
+              <option value="LDL">LDL</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="configDefaultTarget">默认靶值：</label>
+              <input type="number" id="configDefaultTarget" step="0.1">
+            </div>
+            <div class="form-group">
+              <label for="configDefaultSD">默认 SD：</label>
+              <input type="number" id="configDefaultSD" step="0.1">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="configQualityLevel">质控水平：</label>
+            <select id="configQualityLevel">
+              <option value="low">低 (Low)</option>
+              <option value="medium" selected>中 (Medium)</option>
+              <option value="high">高 (High)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- LLM 配置 -->
+        <div class="config-section">
+          <h3>🤖 LLM 设置</h3>
+          <div class="form-group">
+            <label for="configLLMEndpoint">API 端点：</label>
+            <input type="text" id="configLLMEndpoint" placeholder="https://api.claude.ai/v1">
+          </div>
+          <div class="form-group">
+            <label for="configLLMModel">模型名称：</label>
+            <select id="configLLMModel">
+              <option value="claude-3-5-sonnet">claude-3-5-sonnet</option>
+              <option value="claude-3-opus">claude-3-opus</option>
+              <option value="claude-3-haiku">claude-3-haiku</option>
+              <option value="gpt-4o">gpt-4o</option>
+              <option value="gpt-4-turbo">gpt-4-turbo</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="configAPIKey">API Key（可选，不保存到文件）：</label>
+            <input type="password" id="configAPIKey" placeholder="sk-...">
+          </div>
+          <div class="form-group">
+            <label for="configAutoFillTemplate">
+              <input type="checkbox" id="configAutoFillTemplate">
+              自动填充模板
+            </label>
+          </div>
+        </div>
+
+        <!-- 导出配置 -->
+        <div class="config-section">
+          <h3>📥 导出设置</h3>
+          <div class="form-group">
+            <label for="configDefaultFormat">默认文件格式：</label>
+            <select id="configDefaultFormat">
+              <option value="csv">CSV</option>
+              <option value="excel">Excel</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="configIncludeStatistics">
+              <input type="checkbox" id="configIncludeStatistics" checked>
+              包含统计信息
+            </label>
+          </div>
+          <div class="form-group">
+            <label for="configIncludeRules">
+              <input type="checkbox" id="configIncludeRules" checked>
+              包含规则检测结果
+            </label>
+          </div>
+        </div>
+
+        <!-- 主题配置 -->
+        <div class="config-section">
+          <h3>🎨 主题设置</h3>
+          <div class="form-group">
+            <label for="configThemeMode">主题模式：</label>
+            <select id="configThemeMode">
+              <option value="system">系统自动</option>
+              <option value="light">浅色模式</option>
+              <option value="dark">深色模式</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="configFontSize">字体大小：</label>
+            <select id="configFontSize">
+              <option value="small">小</option>
+              <option value="medium" selected>中</option>
+              <option value="large">大</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="configPrimaryColor">主色调：</label>
+            <input type="color" id="configPrimaryColor" value="#3b82f6">
+          </div>
+        </div>
+
+        <!-- 配置操作按钮 -->
+        <div class="config-actions">
+          <button type="button" id="saveConfigBtn" class="btn-primary">💾 保存配置</button>
+          <button type="button" id="resetConfigBtn" class="btn-secondary">🔄 重置默认</button>
+          <button type="button" id="closeConfigActionBtn" class="btn-outline">❌ 取消</button>
+        </div>
+
+        <!-- 配置状态 -->
+        <div id="configStatus" class="config-status hidden">
+          <span class="status-icon"></span>
+          <span class="status-message"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 加载提示 -->
+  <div id="loadingOverlay" class="overlay hidden">
+    <div class="spinner">
+      <div class="spinner-dot dot1"></div>
+      <div class="spinner-dot dot2"></div>
+      <div class="spinner-dot dot3"></div>
+    </div>
+    <p>处理中...</p>
+  </div>
+
+  <!-- 错误提示 -->
+  <div id="errorToast" class="toast hidden">
+    <span class="toast-icon">❌</span>
+    <span class="toast-message"></span>
+  </div>
+
+  <!-- 成功提示 -->
+  <div id="successToast" class="toast success hidden">
+    <span class="toast-icon">✅</span>
+    <span class="toast-message"></span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

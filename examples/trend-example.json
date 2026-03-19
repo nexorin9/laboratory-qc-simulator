@@ -1,0 +1,91 @@
+{
+  "metadata": {
+    "description": "Example QC data with trend variation",
+    "analyzer": "Beckman AU5800",
+    "test": "ALT",
+    "target": 450,
+    "sd": 15,
+    "variation": {
+      "type": "trend",
+      "slope": 0.5
+    },
+    "purpose": "模拟试剂缓慢变质导致的趋势性偏移"
+  },
+  "runs": [
+    {
+      "runNumber": 1,
+      "dataPoints": [
+        {"display": "1", "value": 449.23, "trendValue": 449.23},
+        {"display": "2", "value": 449.87, "trendValue": 449.87},
+        {"display": "3", "value": 450.12, "trendValue": 450.12},
+        {"display": "4", "value": 450.45, "trendValue": 450.45},
+        {"display": "5", "value": 450.78, "trendValue": 450.78},
+        {"display": "6", "value": 451.23, "trendValue": 451.23},
+        {"display": "7", "value": 451.56, "trendValue": 451.56},
+        {"display": "8", "value": 451.89, "trendValue": 451.89},
+        {"display": "9", "value": 452.34, "trendValue": 452.34},
+        {"display": "10", "value": 452.67, "trendValue": 452.67},
+        {"display": "11", "value": 453.12, "trendValue": 453.12},
+        {"display": "12", "value": 453.45, "trendValue": 453.45},
+        {"display": "13", "value": 453.78, "trendValue": 453.78},
+        {"display": "14", "value": 454.23, "trendValue": 454.23},
+        {"display": "15", "value": 454.56, "trendValue": 454.56},
+        {"display": "16", "value": 454.89, "trendValue": 454.89},
+        {"display": "17", "value": 455.34, "trendValue": 455.34},
+        {"display": "18", "value": 455.67, "trendValue": 455.67},
+        {"display": "19", "value": 456.12, "trendValue": 456.12},
+        {"display": "20", "value": 456.45, "trendValue": 456.45}
+      ]
+    },
+    {
+      "runNumber": 2,
+      "dataPoints": [
+        {"display": "1", "value": 456.78, "trendValue": 456.78},
+        {"display": "2", "value": 457.23, "trendValue": 457.23},
+        {"display": "3", "value": 457.56, "trendValue": 457.56},
+        {"display": "4", "value": 457.89, "trendValue": 457.89},
+        {"display": "5", "value": 458.34, "trendValue": 458.34},
+        {"display": "6", "value": 458.67, "trendValue": 458.67},
+        {"display": "7", "value": 459.12, "trendValue": 459.12},
+        {"display": "8", "value": 459.45, "trendValue": 459.45},
+        {"display": "9", "value": 459.78, "trendValue": 459.78},
+        {"display": "10", "value": 460.23, "trendValue": 460.23},
+        {"display": "11", "value": 460.56, "trendValue": 460.56},
+        {"display": "12", "value": 460.89, "trendValue": 460.89},
+        {"display": "13", "value": 461.34, "trendValue": 461.34},
+        {"display": "14", "value": 461.67, "trendValue": 461.67},
+        {"display": "15", "value": 462.12, "trendValue": 462.12},
+        {"display": "16", "value": 462.45, "trendValue": 462.45},
+        {"display": "17", "value": 462.78, "trendValue": 462.78},
+        {"display": "18", "value": 463.23, "trendValue": 463.23},
+        {"display": "19", "value": 463.56, "trendValue": 463.56},
+        {"display": "20", "value": 463.89, "trendValue": 463.89}
+      ]
+    },
+    {
+      "runNumber": 3,
+      "dataPoints": [
+        {"display": "1", "value": 464.23, "trendValue": 464.23},
+        {"display": "2", "value": 464.56, "trendValue": 464.56},
+        {"display": "3", "value": 464.89, "trendValue": 464.89},
+        {"display": "4", "value": 465.34, "trendValue": 465.34},
+        {"display": "5", "value": 465.67, "trendValue": 465.67},
+        {"display": "6", "value": 466.12, "trendValue": 466.12},
+        {"display": "7", "value": 466.45, "trendValue": 466.45},
+        {"display": "8", "value": 466.78, "trendValue": 466.78},
+        {"display": "9", "value": 467.23, "trendValue": 467.23},
+        {"display": "10", "value": 467.56, "trendValue": 467.56},
+        {"display": "11", "value": 467.89, "trendValue": 467.89},
+        {"display": "12", "value": 468.34, "trendValue": 468.34},
+        {"display": "13", "value": 468.67, "trendValue": 468.67},
+        {"display": "14", "value": 469.12, "trendValue": 469.12},
+        {"display": "15", "value": 469.45, "trendValue": 469.45},
+        {"display": "16", "value": 469.78, "trendValue": 469.78},
+        {"display": "17", "value": 470.23, "trendValue": 470.23},
+        {"display": "18", "value": 470.56, "trendValue": 470.56},
+        {"display": "19", "value": 470.89, "trendValue": 470.89},
+        {"display": "20", "value": 471.34, "trendValue": 471.34}
+      ]
+    }
+  ]
+}

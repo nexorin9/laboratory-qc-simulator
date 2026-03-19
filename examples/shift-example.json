@@ -1,0 +1,67 @@
+{
+  "metadata": {
+    "description": "Example QC data with shift variation",
+    "analyzer": "Roche Cobas c501",
+    "test": "HBA1C",
+    "target": 5.0,
+    "sd": 0.1,
+    "variation": {
+      "type": "shift",
+      "shiftAmount": 0.15,
+      "startPoint": 11
+    },
+    "purpose": "模拟更换试剂批次导致的系统偏移"
+  },
+  "runs": [
+    {
+      "runNumber": 1,
+      "dataPoints": [
+        {"display": "1", "value": 5.02},
+        {"display": "2", "value": 4.98},
+        {"display": "3", "value": 5.01},
+        {"display": "4", "value": 4.99},
+        {"display": "5", "value": 5.03},
+        {"display": "6", "value": 4.97},
+        {"display": "7", "value": 5.00},
+        {"display": "8", "value": 5.02},
+        {"display": "9", "value": 4.98},
+        {"display": "10", "value": 5.01},
+        {"display": "11", "value": 5.15},
+        {"display": "12", "value": 5.16},
+        {"display": "13", "value": 5.14},
+        {"display": "14", "value": 5.17},
+        {"display": "15", "value": 5.13},
+        {"display": "16", "value": 5.15},
+        {"display": "17", "value": 5.16},
+        {"display": "18", "value": 5.14},
+        {"display": "19", "value": 5.17},
+        {"display": "20", "value": 5.13}
+      ]
+    },
+    {
+      "runNumber": 2,
+      "dataPoints": [
+        {"display": "1", "value": 5.15},
+        {"display": "2", "value": 5.14},
+        {"display": "3", "value": 5.16},
+        {"display": "4", "value": 5.13},
+        {"display": "5", "value": 5.17},
+        {"display": "6", "value": 5.12},
+        {"display": "7", "value": 5.18},
+        {"display": "8", "value": 5.11},
+        {"display": "9", "value": 5.19},
+        {"display": "10", "value": 5.10},
+        {"display": "11", "value": 5.20},
+        {"display": "12", "value": 5.09},
+        {"display": "13", "value": 5.21},
+        {"display": "14", "value": 5.08},
+        {"display": "15", "value": 5.22},
+        {"display": "16", "value": 5.07},
+        {"display": "17", "value": 5.23},
+        {"display": "18", "value": 5.06},
+        {"display": "19", "value": 5.24},
+        {"display": "20", "value": 5.05}
+      ]
+    }
+  ]
+}

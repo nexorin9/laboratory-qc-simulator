@@ -1,0 +1,60 @@
+{
+  "name": "laboratory-qc-simulator",
+  "version": "1.0.0",
+  "description": "Laboratory QC Simulator - Using LLM to generate监管标准的完美质控数据 for new equipment acceptance testing, QC rule validation, and training material generation",
+  "main": "dist/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "build:ts": "tsc --build",
+    "start": "node scripts/start.js",
+    "dev": "ts-node src/server.ts",
+    "dev:watch": "ts-node --watch src/server.ts",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "lint": "eslint src tests --ext .ts",
+    "lint:fix": "eslint src tests --ext .ts --fix",
+    "lint:prettier": "prettier --check src tests docs --write 2>/dev/null || exit 0",
+    "format": "prettier --write src tests docs 2>/dev/null || exit 0",
+    "clean": "tsc --build --clean && rm -rf node_modules .cache dist",
+    "prebuild": "tsc --build --clean"
+  },
+  "bin": {
+    "laboratory-qc": "./dist/cli.js"
+  },
+  "keywords": [
+    "laboratory",
+    "qc",
+    "quality-control",
+    "westgard",
+    "medical",
+    "diagnostics"
+  ],
+  "author": "ChaosForge Agent",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.11.24",
+    "@typescript-eslint/eslint-plugin": "^7.1.0",
+    "@typescript-eslint/parser": "^7.1.0",
+    "eslint": "^8.56.0",
+    "jest": "^29.7.0",
+    "prettier": "^3.2.0",
+    "ts-jest": "^29.1.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "zod": "^3.22.4",
+    "exceljs": "^4.4.0",
+    "csv-writer": "^1.6.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

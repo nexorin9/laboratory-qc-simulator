@@ -1,0 +1,48 @@
+{
+  "rule": "10_x",
+  "severity": "alert",
+  "category": "systematic",
+  "shortDescription": "系统误差：连续10值同侧",
+  "detailedDescription": "连续十个控制值都在均值同一侧，这强烈指示存在系统偏移。随机误差通常不会产生如此长的同侧序列。",
+  "possibleCauses": [
+    "校准错误（systematic bias）",
+    "试剂批次更换（new lot alteration）",
+    "仪器光路偏移",
+    "温度系统偏差",
+    "样品基质效应",
+    "方法学比较偏差"
+  ],
+  "suggestions": [
+    {
+      "id": "10x_sugg_1",
+      "text": "停止运行，立即调查根源",
+      "priority": 5,
+      "category": "systematic"
+    },
+    {
+      "id": "10x_sugg_2",
+      "text": "重新制备控制品，排除制备误差",
+      "priority": 4,
+      "category": "operator"
+    },
+    {
+      "id": "10x_sugg_3",
+      "text": "执行仪器全面校准",
+      "priority": 4,
+      "category": "equipment"
+    },
+    {
+      "id": "10x_sugg_4",
+      "text": "检查试剂是否更换批次（new lot）",
+      "priority": 4,
+      "category": "reagent"
+    },
+    {
+      "id": "10x_sugg_5",
+      "text": "如果连续20值仍同侧，必须重新校准",
+      "priority": 5,
+      "category": "equipment"
+    }
+  ],
+  "confidence": 92
+}

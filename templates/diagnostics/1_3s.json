@@ -1,0 +1,54 @@
+{
+  "rule": "1_3s",
+  "severity": "critical",
+  "category": "random",
+  "shortDescription": "关键：单值超过±3SD - 拒绝运行",
+  "detailedDescription": "单个控制值超出均值±3SD，这表示存在显著的随机误差。根据 Westgard 规则，应立即拒绝当前运行并调查原因。",
+  "possibleCauses": [
+    "样品具有高脂血、溶血或黄疸",
+    "比色杯污染或划痕",
+    "试剂污染或变质",
+    "仪器光源或检测器故障",
+    "校准曲线漂移",
+    "操作失误（加样错误）"
+  ],
+  "suggestions": [
+    {
+      "id": "1_3s_sugg_1",
+      "text": "立即停止当前运行，检查所有样品",
+      "priority": 5,
+      "category": "operator"
+    },
+    {
+      "id": "1_3s_sugg_2",
+      "text": "重新分析控制品（fresh control）",
+      "priority": 5,
+      "category": "operator"
+    },
+    {
+      "id": "1_3s_sugg_3",
+      "text": "检查样品是否存在干扰物质（溶血、脂血、黄疸）",
+      "priority": 4,
+      "category": "sample"
+    },
+    {
+      "id": "1_3s_sugg_4",
+      "text": "清洁或更换比色杯",
+      "priority": 4,
+      "category": "equipment"
+    },
+    {
+      "id": "1_3s_sugg_5",
+      "text": "检查试剂状态，必要时更换新批次",
+      "priority": 4,
+      "category": "reagent"
+    },
+    {
+      "id": "1_3s_sugg_6",
+      "text": "执行仪器维护保养（清洁光路、检查光源）",
+      "priority": 3,
+      "category": "equipment"
+    }
+  ],
+  "confidence": 90
+}

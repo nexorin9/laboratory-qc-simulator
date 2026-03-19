@@ -1,0 +1,41 @@
+{
+  "rule": "4_1s",
+  "severity": "alert",
+  "category": "systematic",
+  "shortDescription": "系统误差：连续4值同侧超过±1SD",
+  "detailedDescription": "连续四个控制值都在均值同一侧且都超过±1SD，指示存在持续的系统偏移。这通常是缓慢漂移或阶跃变化的早期信号。",
+  "possibleCauses": [
+    "试剂逐渐失效（反应力下降）",
+    "仪器光路逐渐偏移",
+    "温度缓慢变化",
+    "样品基质效应逐渐累积",
+    "标准曲线漂移"
+  ],
+  "suggestions": [
+    {
+      "id": "4_1s_sugg_1",
+      "text": "监测后续数据，确认趋势方向",
+      "priority": 4,
+      "category": "systematic"
+    },
+    {
+      "id": "4_1s_sugg_2",
+      "text": "执行维护保养（清洁、更换试剂）",
+      "priority": 3,
+      "category": "operator"
+    },
+    {
+      "id": "4_1s_sugg_3",
+      "text": "重新校准仪器",
+      "priority": 3,
+      "category": "equipment"
+    },
+    {
+      "id": "4_1s_sugg_4",
+      "text": "检查环境温度是否稳定",
+      "priority": 2,
+      "category": "environmental"
+    }
+  ],
+  "confidence": 80
+}

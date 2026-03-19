@@ -1,0 +1,203 @@
+{
+  "analyzerInfo": {
+    "name": "Beckman AU5800",
+    "manufacturer": "Beckman Coulter",
+    "model": "AU5800",
+    "type": "全自动生化分析仪",
+    "maxThroughput": "2000 tests/hour",
+    "sampleCapacity": "150",
+    "reagentCapacity": "120",
+    "commonTests": ["ALT", "AST", "ALP", "GGT", "TBIL", "DBIL", "TP", "ALB", "GLU", "CREA", "UREA", "UA", "CHO", "TG", "HDL", "LDL"]
+  },
+  "defaultTests": [
+    {
+      "code": "ALT",
+      "name": "丙氨酸氨基转移酶",
+      "unit": "U/L",
+      "method": "IFCC",
+      "measurementWave": "340",
+      "forwardRate": true
+    },
+    {
+      "code": "AST",
+      "name": "天门冬氨酸氨基转移酶",
+      "unit": "U/L",
+      "method": "IFCC",
+      "measurementWave": "340",
+      "forwardRate": true
+    },
+    {
+      "code": "ALP",
+      "name": "碱性磷酸酶",
+      "unit": "U/L",
+      "method": "IFCC",
+      "measurementWave": "405",
+      "forwardRate": true
+    },
+    {
+      "code": "GGT",
+      "name": "γ-谷氨酰基转移酶",
+      "unit": "U/L",
+      "method": "IFCC",
+      "measurementWave": "405",
+      "forwardRate": true
+    },
+    {
+      "code": "TBIL",
+      "name": "总胆红素",
+      "unit": "μmol/L",
+      "method": "DAILAN",
+      "measurementWave": "523",
+      "forwardRate": false
+    },
+    {
+      "code": "DBIL",
+      "name": "直接胆红素",
+      "unit": "μmol/L",
+      "method": "DAILAN",
+      "measurementWave": "523",
+      "forwardRate": false
+    },
+    {
+      "code": "TP",
+      "name": "总蛋白",
+      "unit": "g/L",
+      "method": "Biuret",
+      "measurementWave": "546",
+      "forwardRate": false
+    },
+    {
+      "code": "ALB",
+      "name": "白蛋白",
+      "unit": "g/L",
+      "method": "Bromocresol Green",
+      "measurementWave": "628",
+      "forwardRate": false
+    },
+    {
+      "code": "GLU",
+      "name": "葡萄糖",
+      "unit": "mmol/L",
+      "method": "GOD-POD",
+      "measurementWave": "505",
+      "forwardRate": false
+    },
+    {
+      "code": "CREA",
+      "name": "肌酐",
+      "unit": "μmol/L",
+      "method": "Jaffe",
+      "measurementWave": "520",
+      "forwardRate": false
+    },
+    {
+      "code": "UREA",
+      "name": "尿素",
+      "unit": "mmol/L",
+      "method": "UV",
+      "measurementWave": "340",
+      "forwardRate": true
+    },
+    {
+      "code": "UA",
+      "name": "尿酸",
+      "unit": "μmol/L",
+      "method": "UV",
+      "measurementWave": "340",
+      "forwardRate": true
+    },
+    {
+      "code": "CHO",
+      "name": "胆固醇",
+      "unit": "mmol/L",
+      "method": "CHOD-PER",
+      "measurementWave": "500",
+      "forwardRate": false
+    },
+    {
+      "code": "TG",
+      "name": "甘油三酯",
+      "unit": "mmol/L",
+      "method": "GPO-PER",
+      "measurementWave": "500",
+      "forwardRate": false
+    },
+    {
+      "code": "HDL",
+      "name": "高密度脂蛋白胆固醇",
+      "unit": "mmol/L",
+      "method": "Homogeneous",
+      "measurementWave": "500",
+      "forwardRate": false
+    },
+    {
+      "code": "LDL",
+      "name": "低密度脂蛋白胆固醇",
+      "unit": "mmol/L",
+      "method": "Homogeneous",
+      "measurementWave": "500",
+      "forwardRate": false
+    }
+  ],
+  "typicalControlLimits": {
+    "normalLevel": {
+      "target": 1.0,
+      "SD": 0.02,
+      "CV": 2.0,
+      "minimumRange": 0.94,
+      "maximumRange": 1.06
+    },
+    "abnormalLevel": {
+      "target": 2.0,
+      "SD": 0.04,
+      "CV": 2.0,
+      "minimumRange": 1.88,
+      "maximumRange": 2.12
+    }
+  },
+  "recommended质控品": {
+    "level1": {
+      "name": "Level 1",
+      "productCode": "AU5800-QC1",
+      "concetration": "Normal",
+      "meanValue": 1.0,
+      "SD": 0.02
+    },
+    "level2": {
+      "name": "Level 2",
+      "productCode": "AU5800-QC2",
+      "concetration": "Abnormal",
+      "meanValue": 2.0,
+      "SD": 0.04
+    }
+  },
+  "runParameters": {
+    "minRunSize": 10,
+    "maxRunSize": 500,
+    "defaultRunSize": 20,
+    "coolingTime": 300,
+    "warmupTime": 600
+  },
+  "西格玛指标": {
+    "targetSigma": 6.0,
+    "minimumAcceptableSigma": 4.0,
+    "qualityGoal": {
+      "ALT": {"mean": 35, "SD": 1.0},
+      "AST": {"mean": 35, "SD": 1.0},
+      "ALP": {"mean": 95, "SD": 3.0},
+      "GGT": {"mean": 40, "SD": 1.5},
+      "TBIL": {"mean": 15, "SD": 0.5},
+      "DBIL": {"mean": 5, "SD": 0.2},
+      "TP": {"mean": 70, "SD": 1.5},
+      "ALB": {"mean": 45, "SD": 1.0},
+      "GLU": {"mean": 5.5, "SD": 0.1},
+      "CREA": {"mean": 80, "SD": 2.0},
+      "UREA": {"mean": 6.0, "SD": 0.2},
+      "UA": {"mean": 320, "SD": 10},
+      "CHO": {"mean": 5.0, "SD": 0.1},
+      "TG": {"mean": 1.5, "SD": 0.05},
+      "HDL": {"mean": 1.5, "SD": 0.05},
+      "LDL": {"mean": 3.0, "SD": 0.1}
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "version": "1.0.0",
+  "testSuites": [
+    {
+      "suite": "APITests",
+      "description": "API 接口测试用例",
+      "tests": [
+        {
+          "name": "GET /api/health",
+          "method": "GET",
+          "endpoint": "/api/health",
+          "expectedStatus": 200,
+          "expectedResponse": {
+            "success": true
+          }
+        },
+        {
+          "name": "POST /api/generate",
+          "method": "POST",
+          "endpoint": "/api/generate",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "analyzer": "Beckman AU5800",
+            "test": "ALT",
+            "targetValue": 100,
+            "sd": 5,
+            "runSize": 20
+          },
+          "expectedStatus": 200,
+          "expectedResponse": {
+            "success": true,
+            "data": {
+              "length": 1
+            }
+          }
+        },
+        {
+          "name": "POST /api/generate - Validation Error",
+          "method": "POST",
+          "endpoint": "/api/generate",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "targetValue": "invalid"
+          },
+          "expectedStatus": 400,
+          "expectedResponse": {
+            "success": false,
+            "error": "Invalid request body"
+          }
+        },
+        {
+          "name": "POST /api/detect",
+          "method": "POST",
+          "endpoint": "/api/detect",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "data": [100, 101, 99, 100, 101],
+            "mean": 100,
+            "sd": 2
+          },
+          "expectedStatus": 200,
+          "expectedResponse": {
+            "success": true,
+            "status": "in_control"
+          }
+        },
+        {
+          "name": "GET /api/templates",
+          "method": "GET",
+          "endpoint": "/api/templates",
+          "expectedStatus": 200,
+          "expectedResponse": {
+            "success": true,
+            "templates": {
+              "length": 0
+            }
+          }
+        },
+        {
+          "name": "GET /api/templates/:filename - Not Found",
+          "method": "GET",
+          "endpoint": "/api/templates/nonexistent.json",
+          "expectedStatus": 404
+        },
+        {
+          "name": "GET /api/config",
+          "method": "GET",
+          "endpoint": "/api/config",
+          "expectedStatus": 200,
+          "expectedResponse": {
+            "success": true,
+            "config": "object"
+          }
+        },
+        {
+          "name": "POST /api/config",
+          "method": "POST",
+          "endpoint": "/api/config",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "updates": {
+              "user": {
+                "name": "Test User"
+              }
+            }
+          },
+          "expectedStatus": 200,
+          "expectedResponse": {
+            "success": true
+          }
+        }
+      ]
+    },
+    {
+      "suite": "PerformanceTests",
+      "description": "性能测试用例",
+      "tests": [
+        {
+          "name": "Generate 1000 data points",
+          "config": {
+            "runSize": 1000,
+            "repetitions": 10
+          },
+          "expectedPerformance": {
+            "averageResponseTime": "< 100ms",
+            "maxResponseTime": "< 500ms"
+          }
+        },
+        {
+          "name": "Detect 10000 data points",
+          "config": {
+            "dataSize": 10000,
+            "repetitions": 5
+          },
+          "expectedPerformance": {
+            "averageResponseTime": "< 500ms",
+            "maxResponseTime": "< 2000ms"
+          }
+        }
+      ]
+    }
+  ]
+}

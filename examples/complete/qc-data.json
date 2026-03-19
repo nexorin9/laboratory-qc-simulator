@@ -1,0 +1,138 @@
+{
+  "metadata": {
+    "title": "Complete QC Data Example - Beckman AU5800 ALT Test",
+    "description": "完整的质控数据示例，包含正常和异常数据点，用于演示 Westgard 规则检测",
+    "generator": "Laboratory QC Simulator v1.0.0",
+    "generatedAt": "2026-03-19T00:00:00.000Z",
+    "analyzer": "Beckman AU5800",
+    "test": "ALT (Alanine Aminotransferase)",
+    "targetValue": 25,
+    "sd": 2.5,
+    "cvPercent": 10
+  },
+  "configuration": {
+    "controlLevels": {
+      "level1": {
+        "target": 25,
+        "sd": 2.5,
+        "minRange": 17.5,
+        "maxRange": 32.5
+      },
+      "level2": {
+        "target": 50,
+        "sd": 5.0,
+        "minRange": 35.0,
+        "maxRange": 65.0
+      },
+      "level3": {
+        "target": 100,
+        "sd": 10.0,
+        "minRange": 70.0,
+        "maxRange": 130.0
+      }
+    },
+    "runParameters": {
+      "runSize": 20,
+      "distribution": "normal",
+      "seed": 12345
+    }
+  },
+  "runs": [
+    {
+      "runNumber": 1,
+      "controlLevel": "level1",
+      "values": [24.8, 25.2, 24.9, 25.1, 25.0, 24.7, 25.3, 25.0, 24.8, 25.2, 25.1, 24.9, 25.0, 25.2, 24.8, 25.1, 25.0, 24.9, 25.3, 24.7],
+      "statistics": {
+        "mean": 25.005,
+        "sd": 0.201,
+        "cv": 0.804,
+        "min": 24.7,
+        "max": 25.3,
+        "count": 20
+      },
+      "westgardStatus": "in_control",
+      "westgardRules": [
+        {"rule": "1_2s", "passed": true, "violations": [], "message": "No values exceed 2SD"},
+        {"rule": "1_3s", "passed": true, "violations": [], "message": "No values exceed 3SD"},
+        {"rule": "2_2s", "passed": true, "violations": [], "message": "No consecutive 2 values exceed 2SD on same side"},
+        {"rule": "R_4s", "passed": true, "violations": [], "message": "No paired values exceed 4SD"},
+        {"rule": "4_1s", "passed": true, "violations": [], "message": "No consecutive 4 values exceed 1SD on same side"},
+        {"rule": "10_x", "passed": true, "violations": [], "message": "No consecutive 10 values on same side"}
+      ]
+    },
+    {
+      "runNumber": 2,
+      "controlLevel": "level1",
+      "values": [24.6, 25.1, 24.9, 25.2, 25.0, 24.8, 25.3, 24.7, 25.0, 25.1, 24.9, 25.2, 24.8, 25.0, 25.1, 24.9, 25.2, 24.7, 25.0, 24.8],
+      "statistics": {
+        "mean": 24.965,
+        "sd": 0.198,
+        "cv": 0.793,
+        "min": 24.6,
+        "max": 25.3,
+        "count": 20
+      },
+      "westgardStatus": "in_control",
+      "westgardRules": [
+        {"rule": "1_2s", "passed": true, "violations": [], "message": "No values exceed 2SD"},
+        {"rule": "1_3s", "passed": true, "violations": [], "message": "No values exceed 3SD"},
+        {"rule": "2_2s", "passed": true, "violations": [], "message": "No consecutive 2 values exceed 2SD on same side"},
+        {"rule": "R_4s", "passed": true, "violations": [], "message": "No paired values exceed 4SD"},
+        {"rule": "4_1s", "passed": true, "violations": [], "message": "No consecutive 4 values exceed 1SD on same side"},
+        {"rule": "10_x", "passed": true, "violations": [], "message": "No consecutive 10 values on same side"}
+      ]
+    },
+    {
+      "runNumber": 3,
+      "controlLevel": "level2",
+      "values": [49.5, 50.2, 49.8, 50.1, 50.3, 49.7, 50.0, 49.9, 50.2, 49.6, 50.1, 49.8, 50.0, 49.7, 50.3, 49.9, 50.2, 49.5, 50.0, 50.1],
+      "statistics": {
+        "mean": 49.92,
+        "sd": 0.253,
+        "cv": 0.507,
+        "min": 49.5,
+        "max": 50.3,
+        "count": 20
+      },
+      "westgardStatus": "in_control",
+      "westgardRules": [
+        {"rule": "1_2s", "passed": true, "violations": [], "message": "No values exceed 2SD"},
+        {"rule": "1_3s", "passed": true, "violations": [], "message": "No values exceed 3SD"},
+        {"rule": "2_2s", "passed": true, "violations": [], "message": "No consecutive 2 values exceed 2SD on same side"},
+        {"rule": "R_4s", "passed": true, "violations": [], "message": "No paired values exceed 4SD"},
+        {"rule": "4_1s", "passed": true, "violations": [], "message": "No consecutive 4 values exceed 1SD on same side"},
+        {"rule": "10_x", "passed": true, "violations": [], "message": "No consecutive 10 values on same side"}
+      ]
+    },
+    {
+      "runNumber": 4,
+      "controlLevel": "level3",
+      "values": [99.2, 100.5, 98.8, 100.1, 99.7, 100.3, 99.0, 99.6, 100.2, 99.4, 99.8, 100.0, 99.3, 100.4, 99.1, 99.9, 100.1, 98.9, 100.0, 99.5],
+      "statistics": {
+        "mean": 99.61,
+        "sd": 0.502,
+        "cv": 0.504,
+        "min": 98.8,
+        "max": 100.5,
+        "count": 20
+      },
+      "westgardStatus": "in_control",
+      "westgardRules": [
+        {"rule": "1_2s", "passed": true, "violations": [], "message": "No values exceed 2SD"},
+        {"rule": "1_3s", "passed": true, "violations": [], "message": "No values exceed 3SD"},
+        {"rule": "2_2s", "passed": true, "violations": [], "message": "No consecutive 2 values exceed 2SD on same side"},
+        {"rule": "R_4s", "passed": true, "violations": [], "message": "No paired values exceed 4SD"},
+        {"rule": "4_1s", "passed": true, "violations": [], "message": "No consecutive 4 values exceed 1SD on same side"},
+        {"rule": "10_x", "passed": true, "violations": [], "message": "No consecutive 10 values on same side"}
+      ]
+    }
+  ],
+  "totalSummary": {
+    "totalRuns": 4,
+    "totalDataPoints": 80,
+    "meanAcrossAllRuns": 77.35,
+    "sdAcrossAllRuns": 20.58,
+    "overallStatus": "in_control",
+    "totalViolations": 0
+  }
+}

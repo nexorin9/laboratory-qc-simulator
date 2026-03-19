@@ -1,0 +1,86 @@
+{
+  "metadata": {
+    "description": "Example QC data generated for Beckman AU5800 ALT test",
+    "analyzer": "Beckman AU5800",
+    "test": "ALT",
+    "target": 450,
+    "sd": 15,
+    "runCount": 10,
+    "runSize": 20
+  },
+  "runs": [
+    {
+      "runNumber": 1,
+      "dataPoints": [
+        {"display": "1", "value": 448.23},
+        {"display": "2", "value": 452.15},
+        {"display": "3", "value": 449.87},
+        {"display": "4", "value": 451.34},
+        {"display": "5", "value": 447.92},
+        {"display": "6", "value": 453.01},
+        {"display": "7", "value": 449.45},
+        {"display": "8", "value": 450.78},
+        {"display": "9", "value": 448.56},
+        {"display": "10", "value": 451.23},
+        {"display": "11", "value": 449.67},
+        {"display": "12", "value": 450.89},
+        {"display": "13", "value": 448.34},
+        {"display": "14", "value": 452.56},
+        {"display": "15", "value": 449.78},
+        {"display": "16", "value": 451.12},
+        {"display": "17", "value": 448.90},
+        {"display": "20", "value": 450.45}
+      ]
+    },
+    {
+      "runNumber": 2,
+      "dataPoints": [
+        {"display": "1", "value": 449.12},
+        {"display": "2", "value": 451.89},
+        {"display": "3", "value": 448.67},
+        {"display": "4", "value": 450.34},
+        {"display": "5", "value": 452.45},
+        {"display": "6", "value": 449.78},
+        {"display": "7", "value": 451.23},
+        {"display": "8", "value": 448.56},
+        {"display": "9", "value": 450.89},
+        {"display": "10", "value": 449.45},
+        {"display": "11", "value": 451.67},
+        {"display": "12", "value": 448.34},
+        {"display": "13", "value": 450.12},
+        {"display": "14", "value": 452.78},
+        {"display": "15", "value": 449.56},
+        {"display": "16", "value": 451.45},
+        {"display": "17", "value": 448.23},
+        {"display": "18", "value": 450.67},
+        {"display": "19", "value": 449.89},
+        {"display": "20", "value": 451.34}
+      ]
+    },
+    {
+      "runNumber": 3,
+      "dataPoints": [
+        {"display": "1", "value": 450.23},
+        {"display": "2", "value": 449.56},
+        {"display": "3", "value": 451.89},
+        {"display": "4", "value": 448.45},
+        {"display": "5", "value": 450.78},
+        {"display": "6", "value": 452.12},
+        {"display": "7", "value": 449.34},
+        {"display": "8", "value": 451.67},
+        {"display": "9", "value": 448.89},
+        {"display": "10", "value": 450.45},
+        {"display": "11", "value": 449.12},
+        {"display": "12", "value": 451.78},
+        {"display": "13", "value": 448.56},
+        {"display": "14", "value": 450.23},
+        {"display": "15", "value": 452.45},
+        {"display": "16", "value": 449.67},
+        {"display": "17", "value": 451.34},
+        {"display": "18", "value": 448.90},
+        {"display": "19", "value": 450.56},
+        {"display": "20", "value": 449.78}
+      ]
+    }
+  ]
+}

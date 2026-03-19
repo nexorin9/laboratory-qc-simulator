@@ -1,0 +1,54 @@
+# 变异参数配置说明
+
+## 变异类型
+
+### 1. 随机变异 (Random Variation)
+向数据添加随机波动。
+
+**参数**: `random` (SD 乘数)
+
+**示例**: `{ "random": 1 }` 表示添加 1 倍 SD 的随机波动
+
+### 2. 趋势变异 (Trend Variation)
+添加趋势性偏移，数据随时间逐渐上升或下降。
+
+**参数**: `trend` (斜率)
+
+**示例**: `{ "trend": 0.05 }` 表示每个数据点增加 0.05
+
+### 3. 周期变异 (Cycle Variation)
+添加周期性波动。
+
+**参数**: `cycle` `{amplitude, period}`
+- amplitude: 幅度（SD 乘数）
+- period: 周期长度（数据点数）
+
+**示例**: `{ "cycle": {"amplitude": 1, "period": 20} }`
+
+### 4. 偏移变异 (Shift Variation)
+添加阶跃式偏移。
+
+**参数**: `shift` `{amount, startPoint}`
+- amount: 偏移量（SD 乘数）
+- startPoint: 偏移开始点索引
+
+**示例**: `{ "shift": {"amount": 2, "startPoint": 10} }`
+
+### 5. 漂移变异 (Drift Variation)
+添加缓慢漂移。
+
+**参数**: `drift` (漂移速率)
+
+**示例**: `{ "drift": 0.05 }` 表示每个数据点累积 0.05 的漂移
+
+## 综合示例
+
+```json
+{
+  "random": 1,
+  "trend": 0.05,
+  "cycle": {"amplitude": 1, "period": 20},
+  "shift": {"amount": 2, "startPoint": 10},
+  "drift": 0.05
+}
+```

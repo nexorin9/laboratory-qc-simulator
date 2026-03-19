@@ -1,0 +1,33 @@
+{
+  "metadata": {
+    "description": "Example configuration file",
+    "analyzer": "Beckman AU5800",
+    "test": "ALT",
+    "target": 450,
+    "sd": 15,
+    "rules": ["1_2s", "1_3s", "2_2s", "R_4s", "4_1s", "10_x"]
+  },
+  "settings": {
+    "user": {
+      "username": "technician1",
+      "language": "zh-CN",
+      "dateFormat": "YYYY-MM-DD"
+    },
+    "device": {
+      "defaultAnalyzer": "Beckman AU5800",
+      "defaultTest": "ALT",
+      "defaultTarget": 450,
+      "defaultSD": 15
+    },
+    "export": {
+      "defaultFormat": "csv",
+      "includeStatistics": true,
+      "includeRules": true
+    },
+    "theme": {
+      "mode": "light",
+      "primaryColor": "#3b82f6",
+      "fontSize": "medium"
+    }
+  }
+}

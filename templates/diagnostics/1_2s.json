@@ -1,0 +1,35 @@
+{
+  "rule": "1_2s",
+  "severity": "warning",
+  "category": "random",
+  "shortDescription": "警告级别：单值超过±2SD",
+  "detailedDescription": "单个控制值超出均值±2SD范围，这通常是随机误差的早期信号。虽然不必须拒绝运行，但应密切监控后续数据点。",
+  "possibleCauses": [
+    "分析仪管路或比色杯残留（轻微）",
+    "样品基质效应（轻微）",
+    "试剂批次间的微小差异",
+    "温度波动",
+    "读数时的偶然干扰"
+  ],
+  "suggestions": [
+    {
+      "id": "1_2s_sugg_1",
+      "text": "监测后续数据点，观察是否连续同侧",
+      "priority": 3,
+      "category": "random"
+    },
+    {
+      "id": "1_2s_sugg_2",
+      "text": "清洁仪器管路和比色杯",
+      "priority": 2,
+      "category": "operator"
+    },
+    {
+      "id": "1_2s_sugg_3",
+      "text": "检查试剂是否在有效期内",
+      "priority": 2,
+      "category": "reagent"
+    }
+  ],
+  "confidence": 70
+}

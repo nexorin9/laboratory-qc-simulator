@@ -1,0 +1,38 @@
+{
+  "user": {
+    "username": "file-user",
+    "language": "zh-CN",
+    "dateFormat": "YYYY-MM-DD",
+    "timezone": "Asia/Shanghai"
+  },
+  "device": {
+    "defaultAnalyzer": "Beckman AU5800",
+    "defaultTest": "ALT",
+    "defaultTarget": 450,
+    "defaultSD": 15,
+    "qualityLevel": "medium"
+  },
+  "llm": {
+    "apiKey": "",
+    "endpoint": "https://api.claude.ai/v1",
+    "model": "claude-3-5-sonnet",
+    "autoFillTemplate": true,
+    "cacheDuration": 60
+  },
+  "export": {
+    "defaultFormat": "csv",
+    "includeStatistics": true,
+    "includeRules": true,
+    "singleSheet": true,
+    "datePattern": "YYYY-MM-DD HH:mm:ss"
+  },
+  "theme": {
+    "mode": "system",
+    "primaryColor": "#3b82f6",
+    "fontSize": "medium",
+    "showGrid": true
+  },
+  "lastVersion": "1.0.0",
+  "lastRun": 1773881910186,
+  "guideCompleted": false
+}

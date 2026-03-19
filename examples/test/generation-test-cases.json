@@ -1,0 +1,128 @@
+{
+  "version": "1.0.0",
+  "testSuites": [
+    {
+      "suite": "Data Generation - Normal Distribution",
+      "testCases": [
+        {
+          "name": "Generate 20 points with mean=100, SD=5",
+          "config": {
+            "targetValue": 100,
+            "sd": 5,
+            "runSize": 20,
+            "distribution": "normal",
+            "seed": 42
+          },
+          "expectedStatistics": {
+            "count": 20,
+            "meanRange": [95, 105],
+            "sdRange": [3, 7]
+          }
+        },
+        {
+          "name": "Generate 50 points with mean=50, CV=5%",
+          "config": {
+            "targetValue": 50,
+            "cv": 5,
+            "runSize": 50,
+            "distribution": "normal",
+            "seed": 123
+          },
+          "expectedStatistics": {
+            "count": 50,
+            "meanRange": [47, 53],
+            "sdRange": [2, 3]
+          }
+        },
+        {
+          "name": "Generate 100 points with mean=200, SD=10",
+          "config": {
+            "targetValue": 200,
+            "sd": 10,
+            "runSize": 100,
+            "distribution": "normal",
+            "seed": 456
+          },
+          "expectedStatistics": {
+            "count": 100,
+            "meanRange": [195, 205],
+            "sdRange": [8, 12]
+          }
+        }
+      ]
+    },
+    {
+      "suite": "Data Generation - Other Distributions",
+      "testCases": [
+        {
+          "name": "Generate with Uniform distribution",
+          "config": {
+            "targetValue": 100,
+            "sd": 5,
+            "runSize": 20,
+            "distribution": "uniform",
+            "seed": 789
+          },
+          "expectedStatistics": {
+            "count": 20
+          }
+        },
+        {
+          "name": "Generate with Triangular distribution",
+          "config": {
+            "targetValue": 100,
+            "sd": 5,
+            "runSize": 20,
+            "distribution": "triangular",
+            "seed": 101
+          },
+          "expectedStatistics": {
+            "count": 20
+          }
+        }
+      ]
+    },
+    {
+      "suite": "Variation Engine",
+      "testCases": [
+        {
+          "name": "Random variation - no trend",
+          "config": {
+            "values": [100, 100, 100, 100, 100],
+            "variationType": "random",
+            "amplitude": 5
+          },
+          "expectedBehavior": "Values should vary randomly around 100"
+        },
+        {
+          "name": "Trend variation - increasing",
+          "config": {
+            "values": [100, 100, 100, 100, 100],
+            "variationType": "trend",
+            "slope": 0.5
+          },
+          "expectedBehavior": "Values should increase linearly"
+        },
+        {
+          "name": "Shift variation - step change",
+          "config": {
+            "values": [100, 100, 100, 100, 100],
+            "variationType": "shift",
+            "shiftAmount": 10,
+            "startPoint": 3
+          },
+          "expectedBehavior": "Values after index 3 should increase by 10"
+        },
+        {
+          "name": "Drift variation - slow change",
+          "config": {
+            "values": [100, 100, 100, 100, 100],
+            "variationType": "drift",
+            "driftRate": 0.1
+          },
+          "expectedBehavior": "Values should change slowly over time"
+        }
+      ]
+    }
+  ]
+}

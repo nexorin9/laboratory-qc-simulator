@@ -1,0 +1,47 @@
+{
+  "rule": "R_4s",
+  "severity": "critical",
+  "category": "random",
+  "shortDescription": "关键：同批次两值差异超过±4SD",
+  "detailedDescription": "同一批次中，两个控制值（如高低值）的差值超过±4SD，这表示存在严重的随机误差或批次内不一致性。",
+  "possibleCauses": [
+    "两个控制品制备不一致",
+    "试剂 pipetting 误差大",
+    "仪器管路清洗不彻底（carryover）",
+    "比色杯rotation问题",
+    "操作员加载控制品错误"
+  ],
+  "suggestions": [
+    {
+      "id": "r4s_sugg_1",
+      "text": "立即停止运行，检查高低值控制品制备",
+      "priority": 5,
+      "category": "operator"
+    },
+    {
+      "id": "r4s_sugg_2",
+      "text": "重新制备控制品（freshly opened vial）",
+      "priority": 5,
+      "category": "operator"
+    },
+    {
+      "id": "r4s_sugg_3",
+      "text": "检查 pipette 校准状态",
+      "priority": 4,
+      "category": "equipment"
+    },
+    {
+      "id": "r4s_sugg_4",
+      "text": "清洁仪器管路，检查 carryover",
+      "priority": 4,
+      "category": "equipment"
+    },
+    {
+      "id": "r4s_sugg_5",
+      "text": "手动操作检查仪器机械部分",
+      "priority": 3,
+      "category": "operator"
+    }
+  ],
+  "confidence": 88
+}
